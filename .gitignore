@@ -1,0 +1,39 @@
+# Project-local toolchains and environments (never commit)
+.venv/
+.toolchain/
+
+# Build & packaging outputs
+build/
+out/
+release/
+dist/
+*.obj
+*.o
+*.exe
+*.dll
+*.lib
+*.a
+*.pdb
+*.msi
+*.zip
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# IDEs / editors / OS
+.vs/
+.vscode/
+.idea/
+CMakeUserPresets.json
+*.user
+Thumbs.db
+Desktop.ini
+
+# Logs and test outputs
+*.log
+task-*.log
+
+# Bonjour SDK cache generated locally
+Bonjour SDK/

@@ -1,0 +1,3 @@
+[submodule "third_party/libuxplay"]
+	path = third_party/libuxplay
+	url = https://github.com/lsutorus/libuxplay.git
