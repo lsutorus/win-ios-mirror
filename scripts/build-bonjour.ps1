@@ -53,7 +53,7 @@ if (-not $Force -and $cacheValid) {
 $vswhere = Join-Path ${env:ProgramFiles(x86)} "Microsoft Visual Studio\Installer\vswhere.exe"
 $msbuild = $null
 if (Test-Path -LiteralPath $vswhere) {
-    $msbuild = & $vswhere -latest -products * -requires Microsoft.Component.MSBuild -find "MSBuild\**\Bin\MSBuild.exe" | Select-Object -First 1
+    $msbuild = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -find "MSBuild\**\Bin\MSBuild.exe" | Select-Object -First 1
 }
 if (-not $msbuild) {
     throw "MSBuild was not found. Install Visual Studio Build Tools with the C++ workload, then retry."
