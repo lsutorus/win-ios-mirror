@@ -2,6 +2,7 @@
 
 #include "mirror/AirPlayWorker.h"
 
+#include <QMouseEvent>
 #include <QResizeEvent>
 
 #define WIN32_LEAN_AND_MEAN
@@ -58,6 +59,14 @@ mirror::PhysicalRect VideoViewport::activeRectScreenPx() const {
     return {pt.x, pt.y, client.width, client.height};
 }
 
+void VideoViewport::setCaptureCursorHidden(bool hidden) {
+    if (hidden) {
+        setCursor(Qt::BlankCursor);
+    } else {
+        unsetCursor();
+    }
+}
+
 void VideoViewport::setVideoSize(int width, int height) {
     if (width <= 0 || height <= 0) {
         return;
@@ -77,8 +86,14 @@ void VideoViewport::resizeEvent(QResizeEvent *event) {
 }
 
 void VideoViewport::paintEvent(QPaintEvent * /*event*/) {
-    // Direct3D overlay owns this surface; trigger expose when Windows asks for a repaint.
     mirror::AirPlayWorker::exposeVideo();
+}
+
+void VideoViewport::mousePressEvent(QMouseEvent *event) {
+    if (event->button() == Qt::LeftButton) {
+        emit activeAreaClicked();
+    }
+    QWidget::mousePressEvent(event);
 }
 
 void VideoViewport::emitGeometryInfo() {

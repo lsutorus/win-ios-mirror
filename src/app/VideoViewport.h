@@ -18,10 +18,12 @@ public:
     // Call on the Qt UI thread before starting AirPlayWorker.
     void *nativeHwnd();
 
-    // Active letterboxed video rectangle in physical screen pixels (for ClipCursor in Milestone 3).
+    // Active letterboxed video rectangle in physical screen pixels (used directly by ClipCursor).
     mirror::PhysicalRect activeRectScreenPx() const;
     // Active letterboxed video rectangle in physical client pixels.
     mirror::PhysicalRect activeRectClientPx() const;
+
+    void setCaptureCursorHidden(bool hidden);
 
     int videoWidth() const { return m_videoWidth; }
     int videoHeight() const { return m_videoHeight; }
@@ -31,11 +33,13 @@ public slots:
 
 signals:
     void geometryInfoChanged(int videoW, int videoH, mirror::PhysicalRect activeClientPx);
+    void activeAreaClicked();
 
 protected:
     QPaintEngine *paintEngine() const override;
     void resizeEvent(QResizeEvent *event) override;
     void paintEvent(QPaintEvent *event) override;
+    void mousePressEvent(QMouseEvent *event) override;
 
 private:
     void emitGeometryInfo();
