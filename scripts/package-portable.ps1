@@ -15,18 +15,25 @@ $msysUcrtBin = Join-Path $root ".toolchain\msys64\ucrt64\bin"
 $msysUsrBin = Join-Path $root ".toolchain\msys64\usr\bin"
 $gstPluginSrc = Join-Path $root ".toolchain\msys64\ucrt64\lib\gstreamer-1.0"
 $bonjourBin = Join-Path $root ".toolchain\bonjour-sdk\Bin\x64"
-$buildDir = Join-Path $root "out\x64\build"
+$buildDir = Join-Path $root "out\x64\build-portable"
 $stageDir = Join-Path $root "release\win-ios-mirror-x64"
 $artifactDir = Join-Path $root "out\x64\artifacts"
 $featuresFile = Join-Path $root "packaging\gstreamer-features.txt"
 
 if (-not $SkipBuild) {
-    Write-Host "==> Building win-ios-mirror (Release)..."
+    Write-Host "==> Clean portable configure & build in $buildDir (-DNO_MARCH_NATIVE=ON)..."
+    if (Test-Path -LiteralPath $buildDir) {
+        Remove-Item -LiteralPath $buildDir -Recurse -Force
+    }
     $env:MSYSTEM = "UCRT64"
     $env:BONJOUR_SDK_HOME = Join-Path $root ".toolchain\bonjour-sdk"
     $env:PATH = "$msysUcrtBin;$msysUsrBin;$env:PATH"
-    & "$msysUcrtBin\cmake.exe" -S $root -B $buildDir -G Ninja -DCMAKE_BUILD_TYPE=Release
+    $cmakeOut = & "$msysUcrtBin\cmake.exe" -S $root -B $buildDir -G Ninja -DCMAKE_BUILD_TYPE=Release -DNO_MARCH_NATIVE=ON 2>&1
+    $cmakeOut | ForEach-Object { Write-Host $_ }
     if ($LASTEXITCODE -ne 0) { throw "CMake configure failed." }
+    if (-not ($cmakeOut -match "Not using -march=native")) {
+        throw "Expected libuxplay CMake output to confirm 'Not using -march=native'."
+    }
     & "$msysUcrtBin\cmake.exe" --build $buildDir --target win-ios-mirror --parallel
     if ($LASTEXITCODE -ne 0) { throw "Build failed." }
 }

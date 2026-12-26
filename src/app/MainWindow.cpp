@@ -243,11 +243,11 @@ void MainWindow::startAirPlay() {
         args << "-s" << m_resolution;
     }
     if (!m_videoDecoder.isEmpty()) {
-        args << "-vd" << m_videoDecoder;
+        m_activeDecoder = m_videoDecoder;
     } else {
-        // Default to NVDEC with max-display-delay=0 (eliminates multi-frame DPB reorder buffer).
-        args << "-vd" << "nvh264dec max-display-delay=0";
+        m_activeDecoder = mirror::AirPlayWorker::detectBestH264Decoder(m_videoSink);
     }
+    args << "-vd" << m_activeDecoder;
     if (m_videoSink == "d3d11videosink") {
         args << "-vc" << "d3d11convert";
     } else if (m_videoSink == "d3d12videosink") {
@@ -315,7 +315,11 @@ bool MainWindow::nativeEvent(const QByteArray &eventType, void *message, qintptr
 }
 
 void MainWindow::onWorkerStarted() {
-    m_airplayState = QString("AirPlay '%1' ready").arg(m_serverName);
+    if (m_activeDecoder.isEmpty()) {
+        m_airplayState = QString("AirPlay '%1' ready").arg(m_serverName);
+    } else {
+        m_airplayState = QString("AirPlay '%1' ready [%2]").arg(m_serverName, m_activeDecoder);
+    }
     updateStatusBar();
 }
 

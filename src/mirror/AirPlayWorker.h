@@ -21,6 +21,11 @@ public:
     void stopAirplay();
     static void exposeVideo();
 
+    // Probes GStreamer decoders at runtime (transitioning each candidate to READY)
+    // and returns the lowest-latency usable H.264 decoder pipeline string for videoSink:
+    //   nvh264dec max-display-delay=0 -> d3d11h264dec / d3d12h264dec (matching sink) -> avdec_h264
+    static QString detectBestH264Decoder(const QString &videoSink);
+
 signals:
     void started();
     void stopped();

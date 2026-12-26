@@ -79,6 +79,7 @@ private:
     QString m_serverName;
     QString m_videoSink;
     QString m_videoDecoder;
+    QString m_activeDecoder;
     QString m_resolution;
     bool m_mockInput = false;
 

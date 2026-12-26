@@ -54,7 +54,7 @@ int main(int argc, char *argv[]) {
 
     QCommandLineOption nameOpt({"n", "name"}, "AirPlay receiver name", "name", "win-ios-mirror");
     QCommandLineOption sinkOpt({"s", "sink"}, "GStreamer video sink (d3d11videosink or d3d12videosink)", "sink", "d3d11videosink");
-    QCommandLineOption decOpt("decoder", "GStreamer H.264 decoder (default: nvh264dec max-display-delay=0)", "decoder", "");
+    QCommandLineOption decOpt("decoder", "Override H.264 decoder (default: auto-detect nvh264dec -> d3d11/d3d12 -> avdec_h264)", "decoder", "");
     QCommandLineOption resOpt("res", "AirPlay display resolution/rate, e.g. 1280x720@60 or 1920x1080@60", "res", "");
     QCommandLineOption mockOpt("mock-input", "Use MockLogInjector instead of BLE HID");
     parser.addOption(nameOpt);

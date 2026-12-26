@@ -6,7 +6,7 @@ Lightweight, open-source Windows 11 desktop application that mirrors an iPhone s
 
 - **Ultra-low-latency embedded AirPlay mirroring:**
   - Built on a forked `libuxplay` (UxPlay `v1.73.7`+) embedded straight into a native Qt6 `HWND` via synchronous `GstVideoOverlay` (`prepare-window-handle`) — zero window flashing.
-  - Zero-copy/low-latency Direct3D pipeline: `-vsync no`, `-fps 60`, `nvh264dec max-display-delay=0` (or `d3d11h264dec` / `d3d12h264dec` / `avdec_h264`), skips `videoscale` on D3D11/D3D12 sinks, removes pre-parser `queue`, `async=false render-delay=0` (plus `direct-swapchain=true` on D3D12), and `TCP_NODELAY` on the AirPlay TCP socket.
+  - Zero-copy/low-latency Direct3D pipeline: `-vsync no`, `-fps 60`, runtime H.264 decoder auto-detection (`nvh264dec max-display-delay=0` → `d3d11h264dec` / `d3d12h264dec` matching sink → `avdec_h264`), skips `videoscale` on D3D11/D3D12 sinks, removes pre-parser `queue`, `async=false render-delay=0` (plus `direct-swapchain=true` on D3D12), and `TCP_NODELAY` on the AirPlay TCP socket.
   - Live portrait ↔ landscape rotation handling with exact physical-pixel letterboxing (`GetClientRect` + `ClientToScreen`).
 - **Native Windows 11 BLE HID Control (no extra hardware):**
   - Uses native **WinRT `GattServiceProvider`** (`0x1812` HID-over-GATT + `0x180F` Battery alongside Windows's built-in `0x180A` Device Info) with C++/WinRT.
@@ -51,8 +51,7 @@ Lightweight, open-source Windows 11 desktop application that mirrors an iPhone s
 win-ios-mirror.exe [options]
   -n, --name <name>       AirPlay receiver name (default: win-ios-mirror)
   -s, --sink <sink>       d3d11videosink (default) or d3d12videosink
-      --decoder <elem>    H.264 decoder pipeline element (default: "nvh264dec max-display-delay=0")
-                          Non-NVIDIA GPUs: pass --decoder d3d11h264dec (or avdec_h264)
+      --decoder <elem>    Override H.264 decoder (default: auto-detects nvh264dec -> d3d11/d3d12 -> avdec_h264)
       --res <WxH@FPS>     Display mode hint, e.g. 1280x720@60 or 1920x1080@60
       --mock-input        Log HID reports instead of advertising BLE HID
 ```
