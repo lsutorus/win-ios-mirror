@@ -1,0 +1,46 @@
+# Core pipeline elements
+appsrc
+queue
+filesink
+fakesink
+typefind
+
+# Audio decoding and output
+avdec_aac
+avdec_alac
+audioconvert
+audioresample
+volume
+level
+autoaudiosink
+wasapisink
+wasapi2sink
+directsoundsink
+
+# Video decoding (hardware zero-delay + D3D11/D3D12 + software fallback)
+nvh264dec
+nvh265dec
+d3d11h264dec
+d3d11h265dec
+d3d12h264dec
+d3d12h265dec
+avdec_h264
+avdec_h265
+h264parse
+h265parse
+decodebin
+d3d11convert
+d3d12convert
+videoconvert
+videoscale
+autovideosink
+d3d11videosink
+d3d12videosink
+
+# Cover art, metadata, rotation and recording
+jpegdec
+imagefreeze
+textoverlay
+videoflip
+mp4mux
+aacparse

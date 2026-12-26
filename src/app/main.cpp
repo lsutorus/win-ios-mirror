@@ -4,8 +4,36 @@
 #include <QApplication>
 #include <QCommandLineOption>
 #include <QCommandLineParser>
+#include <QCoreApplication>
+#include <QDir>
+#include <QFileInfo>
 #include <cstdlib>
 #include <exception>
+
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+
+namespace {
+
+void configurePortableGStreamerEnv() {
+    wchar_t exePath[MAX_PATH]{};
+    const DWORD len = GetModuleFileNameW(nullptr, exePath, MAX_PATH);
+    if (len == 0 || len >= MAX_PATH) {
+        return;
+    }
+    const QString exeDir = QFileInfo(QString::fromWCharArray(exePath, static_cast<int>(len))).absolutePath();
+    const QString pluginDir = QDir(exeDir).filePath("lib/gstreamer-1.0");
+    if (QDir(pluginDir).exists()) {
+        const QByteArray nativePlugins = QDir::toNativeSeparators(pluginDir).toUtf8();
+        _putenv_s("GST_PLUGIN_SYSTEM_PATH_1_0", nativePlugins.constData());
+        _putenv_s("GST_PLUGIN_PATH_1_0", nativePlugins.constData());
+        _putenv_s("GST_PLUGIN_PATH", nativePlugins.constData());
+        const QByteArray regPath = QDir::toNativeSeparators(QDir::temp().filePath("win-ios-mirror-gst-registry.bin")).toUtf8();
+        _putenv_s("GST_REGISTRY_1_0", regPath.constData());
+    }
+}
+
+} // namespace
 
 int main(int argc, char *argv[]) {
     // Always unhook WH_KEYBOARD_LL and unclip the cursor on unexpected termination.
@@ -13,6 +41,8 @@ int main(int argc, char *argv[]) {
         app::InputCaptureController::emergencyReleaseActive();
         std::abort();
     });
+
+    configurePortableGStreamerEnv();
 
     QApplication app(argc, argv);
     app.setApplicationName("win-ios-mirror");

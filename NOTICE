@@ -1,0 +1,43 @@
+win-ios-mirror
+Copyright (C) 2026 win-ios-mirror contributors
+
+This application is distributed under the GNU General Public License, Version 3.0
+(see the LICENSE file). It incorporates or distributes the following third-party
+open-source components:
+
+------------------------------------------------------------------------------
+Apple mDNSResponder (mDNSResponder.exe / dnssd.dll)
+Source: https://github.com/apple-oss-distributions/mDNSResponder (rel/mDNSResponder-2881)
+Patches: adapted from leapbtw/uxplay-windows (mdnsresponder-patches/2881.patch)
+
+The majority of the source code in the mDNSResponder project is licensed
+under the terms of the Apache License, Version 2.0, available from:
+   <http://www.apache.org/licenses/LICENSE-2.0>
+
+To accommodate license compatibility with the widest possible range
+of client code licenses, the shared library code, which is linked
+at runtime into the same address space as the client using it, is
+licensed under the terms of the "Three-Clause BSD License".
+
+The Linux Name Service Switch code, contributed by National ICT
+Australia Ltd (NICTA) is licensed under the terms of the NICTA Public
+Software Licence (which is substantially similar to the "Three-Clause
+BSD License", with some additional language pertaining to Australian law).
+
+------------------------------------------------------------------------------
+UxPlay / libuxplay
+Source: https://github.com/FDH2/UxPlay
+        https://github.com/leapbtw/libuxplay
+        https://github.com/lsutorus/libuxplay
+Licensed under the GNU General Public License, Version 3.0 (GPL-3.0).
+
+------------------------------------------------------------------------------
+Qt 6 (qt6-base)
+Source: https://www.qt.io/
+Dynamically linked under the GNU Lesser General Public License, Version 3.0 (LGPL-3.0).
+
+------------------------------------------------------------------------------
+GStreamer & plugins (including GLib, libplist, OpenSSL, FFmpeg/libav)
+Source: https://gstreamer.freedesktop.org/
+Dynamically linked under their respective upstream open-source licenses
+(LGPL-2.1+, GPL-2.0+/GPL-3.0, Apache-2.0, BSD, MIT).
