@@ -33,3 +33,29 @@ target_link_libraries(win-ios-mirror PRIVATE
     uxplay
     user32
 )
+
+# Transport-agnostic HID input library (no Qt dependency).
+add_library(wim_input STATIC
+    src/input/HidReport.h
+    src/input/HidReport.cpp
+    src/input/IInputInjector.h
+    src/input/MockLogInjector.h
+    src/input/MockLogInjector.cpp
+    src/input/SerialHidInjector.h
+    src/input/SerialHidInjector.cpp
+    src/input/WinRtHogpInjector.h
+    src/input/WinRtHogpInjector.cpp
+)
+
+target_include_directories(wim_input PUBLIC
+    ${CMAKE_SOURCE_DIR}/src
+)
+
+target_compile_features(wim_input PUBLIC cxx_std_20)
+target_link_libraries(wim_input PUBLIC runtimeobject)
+
+# Standalone Milestone 3 console spike for testing composite Mouse + Keyboard + Consumer Control.
+add_executable(hid-input-spike
+    tools/input-spike/main.cpp
+)
+target_link_libraries(hid-input-spike PRIVATE wim_input)
